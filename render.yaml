@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: openbb-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    envVars:
+      - key: PORT
+        value: 6900
+    healthCheckPath: /api/v1/system/user
+    autoDeploy: false
